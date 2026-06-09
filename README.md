@@ -5,13 +5,13 @@
 项目位置：
 
 ```text
-C:\Users\OSS360261\PycharmProjects\erp_invoice_logistics_auto
+\erp_invoice_logistics_auto
 ```
 
 已打包程序位置：
 
 ```text
-C:\ERPInvoiceLogisticsAuto_dist\ERPInvoiceLogisticsAuto\ERPInvoiceLogisticsAuto.exe
+\ERPInvoiceLogisticsAuto\ERPInvoiceLogisticsAuto.exe
 ```
 
 > 注意：运行 exe 时需要保留整个 `ERPInvoiceLogisticsAuto` 文件夹，不要只单独复制 exe，因为浏览器运行文件在 `_internal` 目录中。
