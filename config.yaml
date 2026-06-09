@@ -1,0 +1,87 @@
+# Excel 配置
+excel:
+  # 改成你的本地 Excel 文件路径。路径可以用 / 或 \\。
+  file_path: "C:/Users/OSS360261/Desktop/发票物流.xlsx"
+
+  # 留空表示使用第一个工作表；也可以填写 Sheet 名称，例如 "Sheet1"。
+  sheet_name: ""
+
+  # 表头所在行、数据起始行。
+  header_row: 1
+  first_data_row: 2
+
+  # Excel 表头名称。程序会按表头找列，不按固定列号找。
+  invoice_column: "发票号"
+  logistics_column: "物流编号"
+  status_column: "处理状态"
+
+  # 留空表示直接保存回原文件；也可以填写新文件路径。
+  save_as: ""
+
+  # 已经有物流编号的行是否跳过。
+  skip_existing_logistics: true
+
+  # 运行前自动复制一份备份到原文件同目录。
+  backup_before_write: true
+
+# ERP 网页配置
+erp:
+  # 改成 ERP 查询页面地址；也可以留空，浏览器打开后你手动进入页面。
+  url: ""
+
+  # false 会显示浏览器，方便登录和观察；稳定后再考虑改成 true。
+  headless: false
+
+  # 保存登录状态的浏览器用户数据目录，下一次运行通常不用重复登录。
+  user_data_dir: ".browser-profile"
+
+  login_wait_seconds: 180
+  operation_timeout_ms: 15000
+  slow_mo_ms: 50
+
+  selectors:
+    # 必填：ERP 发票号输入框。示例：
+    # invoice_input: "input[name='invoiceNo']"
+    # invoice_input: "input[placeholder*='发票']"
+    invoice_input: ""
+
+    # 查询按钮。如果输入发票号后按回车即可查询，可以留空并把 press_enter_after_input 改成 true。
+    # search_button: "button:has-text('查询')"
+    search_button: ""
+
+    # 必填：物流编号所在位置。示例：
+    # logistics_number: "td[data-field='trackingNo']"
+    # logistics_number: "text=/[A-Z]{2}\\d{9,}/"
+    logistics_number: ""
+
+    # 可选：页面无结果提示。
+    # no_result: "text=暂无数据"
+    no_result: ""
+
+    # 可选：每次查询前点击清空/重置按钮。
+    clear_button: ""
+
+    # 可选：结果区域里能看到当前发票号时填写，可防止读取上一条查询残留结果。
+    invoice_echo: ""
+
+  # 读取物流编号的方式：text、input_value、attribute。
+  result_read_method: "text"
+  result_attribute: ""
+
+  # 可选：从结果文本中提取物流编号的正则。留空表示使用整个文本。
+  # 如果有括号分组，会取第一个分组。
+  result_regex: ""
+
+  behavior:
+    clear_input_before_type: true
+    press_enter_after_input: false
+    wait_after_search_ms: 800
+    wait_for_network_idle: true
+
+# 批处理配置
+run:
+  # 0 表示处理全部；测试时可改成 1 或 3。
+  max_rows: 0
+  retry_times: 2
+  interval_seconds: 0.5
+  stop_on_error: false

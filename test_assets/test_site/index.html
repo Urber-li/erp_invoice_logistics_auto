@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linford ERP 测试系统</title>
+  <style>
+    :root {
+      font-family: "Microsoft YaHei", Arial, sans-serif;
+      color: #172033;
+      background: #eef2f6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      height: 36px;
+      border: 0;
+      border-radius: 6px;
+      background: #1f5eff;
+      color: #fff;
+      padding: 0 16px;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: #eef2f7;
+      color: #1f2937;
+      border: 1px solid #cfd7e3;
+    }
+
+    button.text {
+      background: transparent;
+      color: #1f5eff;
+      padding: 0;
+      height: auto;
+    }
+
+    button:disabled {
+      background: #93a4c7;
+      cursor: wait;
+    }
+
+    input, select {
+      width: 100%;
+      height: 36px;
+      border: 1px solid #bcc7d6;
+      border-radius: 6px;
+      padding: 0 10px;
+      background: #fff;
+      color: #172033;
+    }
+
+    input[readonly] {
+      background: #eef7f1;
+      color: #0f6b3a;
+      font-weight: 700;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #344054;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 8px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background: #f8fafc;
+      color: #475467;
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .login-page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(420px, 1fr) 430px;
+      background: linear-gradient(135deg, #f6f8fb 0%, #e8eef7 100%);
+    }
+
+    .login-visual {
+      padding: 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+      border-right: 1px solid #d8e0eb;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: #1f5eff;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    .headline {
+      max-width: 560px;
+    }
+
+    .headline h1 {
+      margin: 0 0 14px;
+      font-size: 34px;
+      letter-spacing: 0;
+      color: #101828;
+    }
+
+    .headline p {
+      margin: 0;
+      color: #607089;
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 720px;
+    }
+
+    .metric {
+      background: rgba(255, 255, 255, .72);
+      border: 1px solid #d8e0eb;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 24px;
+      color: #101828;
+      margin-bottom: 4px;
+    }
+
+    .metric span {
+      color: #667085;
+      font-size: 13px;
+    }
+
+    .login-card {
+      align-self: center;
+      justify-self: center;
+      width: 360px;
+      background: #fff;
+      border: 1px solid #d8e0eb;
+      border-radius: 8px;
+      padding: 28px;
+      box-shadow: 0 14px 34px rgba(27, 39, 64, .12);
+    }
+
+    .login-card h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+    }
+
+    .login-card .sub {
+      color: #667085;
+      margin: 0 0 20px;
+      font-size: 13px;
+    }
+
+    .form-row {
+      margin-bottom: 14px;
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .full-button {
+      width: 100%;
+      height: 40px;
+    }
+
+    .message {
+      min-height: 22px;
+      color: #b42318;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .demo-account {
+      margin-top: 16px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      color: #475467;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .erp-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      grid-template-rows: 56px minmax(0, 1fr);
+      background: #eef2f6;
+    }
+
+    .topbar {
+      grid-column: 1 / 3;
+      background: #fff;
+      border-bottom: 1px solid #d8e0eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .system-title {
+      font-weight: 800;
+      color: #101828;
+    }
+
+    .tenant-tag {
+      color: #475467;
+      background: #f2f4f7;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+
+    .user-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #475467;
+      font-size: 14px;
+    }
+
+    .sidebar {
+      background: #172033;
+      color: #d7deea;
+      padding: 14px 10px;
+    }
+
+    .sidebar-section {
+      color: #8ea0bb;
+      font-size: 12px;
+      padding: 12px 12px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 6px;
+      color: #d7deea;
+      cursor: default;
+      margin-bottom: 4px;
+    }
+
+    .nav-item.active {
+      background: #2554c7;
+      color: #fff;
+    }
+
+    .content {
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .breadcrumb {
+      color: #667085;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .toolbar {
+      background: #fff;
+      border: 1px solid #d8e0eb;
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .span-2 {
+      grid-column: span 2;
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid #d8e0eb;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .panel-title {
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      border-bottom: 1px solid #e2e8f0;
+      font-weight: 800;
+    }
+
+    .panel-body {
+      padding: 14px;
+    }
+
+    .query-grid {
+      display: grid;
+      grid-template-columns: 140px minmax(280px, 1fr) 110px 120px;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .status-line {
+      margin-top: 10px;
+      min-height: 22px;
+      color: #475467;
+      font-size: 14px;
+    }
+
+    .hint {
+      margin-top: 10px;
+      color: #667085;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: #ecfdf3;
+      color: #067647;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dialog-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, .42);
+      display: grid;
+      place-items: center;
+      z-index: 50;
+    }
+
+    .dialog {
+      width: 420px;
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid #d8e0eb;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, .24);
+    }
+
+    .dialog-header {
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      border-bottom: 1px solid #e2e8f0;
+      font-weight: 800;
+    }
+
+    .dialog-body {
+      padding: 18px;
+    }
+
+    .dialog-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 0 18px 18px;
+    }
+
+    @media (max-width: 860px) {
+      .login-page {
+        grid-template-columns: 1fr;
+      }
+
+      .login-visual {
+        display: none;
+      }
+
+      .login-card {
+        margin: 32px 0;
+      }
+
+      .erp-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        grid-column: 1;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .toolbar,
+      .query-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .span-2 {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section id="loginPage" class="login-page">
+    <div class="login-visual">
+      <div class="brand">
+        <div class="brand-mark">L</div>
+        <div>Linford ERP</div>
+      </div>
+      <div class="headline">
+        <h1>销售履约与物流协同平台</h1>
+        <p>用于模拟真实 ERP 登录、注册、会话保持、物流查询和发票回写自动化测试流程。登录后进入“销售履约 > 物流编号查询”模块。</p>
+      </div>
+      <div class="metric-strip">
+        <div class="metric"><strong>18</strong><span>待处理发票</span></div>
+        <div class="metric"><strong>96.7%</strong><span>物流匹配率</span></div>
+        <div class="metric"><strong>3</strong><span>异常待复核</span></div>
+      </div>
+    </div>
+
+    <div class="login-card">
+      <h2>账号登录</h2>
+      <p class="sub">请输入 ERP 用户账号和密码</p>
+      <div class="form-row">
+        <label for="loginUsername">账号</label>
+        <input id="loginUsername" name="loginUsername" autocomplete="username" placeholder="请输入账号">
+      </div>
+      <div class="form-row">
+        <label for="loginPassword">密码</label>
+        <input id="loginPassword" name="loginPassword" type="password" autocomplete="current-password" placeholder="请输入密码">
+      </div>
+      <button id="loginBtn" class="full-button" type="button">登录</button>
+      <div class="form-actions">
+        <button id="openRegisterBtn" class="text" type="button">注册新账号</button>
+        <button id="resetDemoBtn" class="text" type="button">重置测试账号</button>
+      </div>
+      <div id="loginMessage" class="message"></div>
+      <div class="demo-account">
+        默认测试账号：<strong>test</strong><br>
+        默认测试密码：<strong>123456</strong>
+      </div>
+    </div>
+  </section>
+
+  <section id="erpApp" class="erp-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark">L</div>
+        <div class="system-title">Linford ERP 测试系统</div>
+        <div class="tenant-tag">2026 年销售履约进度表</div>
+      </div>
+      <div class="user-box">
+        <span id="currentUserText"></span>
+        <span class="badge">在线</span>
+        <button id="logoutBtn" class="secondary" type="button">退出</button>
+      </div>
+    </header>
+
+    <aside class="sidebar">
+      <div class="sidebar-section">常用功能</div>
+      <div class="nav-item">工作台</div>
+      <div class="nav-item active">销售履约</div>
+      <div class="nav-item">库存管理</div>
+      <div class="nav-item">采购协同</div>
+      <div class="sidebar-section">财务与报表</div>
+      <div class="nav-item">发票管理</div>
+      <div class="nav-item">客户对账</div>
+      <div class="nav-item">经营分析</div>
+      <div class="sidebar-section">系统</div>
+      <div class="nav-item">权限配置</div>
+      <div class="nav-item">操作日志</div>
+    </aside>
+
+    <main class="content">
+      <div class="breadcrumb">销售履约 / 物流管理 / 发票物流编号查询</div>
+
+      <section class="toolbar">
+        <div class="span-2">
+          <label for="customerFilter">客户</label>
+          <select id="customerFilter">
+            <option>全部客户</option>
+            <option>林丰服饰</option>
+            <option>星河百货</option>
+            <option>云栖贸易</option>
+          </select>
+        </div>
+        <div>
+          <label for="warehouseFilter">仓库</label>
+          <select id="warehouseFilter">
+            <option>华东一仓</option>
+            <option>华南二仓</option>
+            <option>西南中心仓</option>
+          </select>
+        </div>
+        <div>
+          <label for="statusFilter">状态</label>
+          <select id="statusFilter">
+            <option>待查询</option>
+            <option>已匹配</option>
+            <option>需复核</option>
+          </select>
+        </div>
+        <div>
+          <label for="businessDate">业务日期</label>
+          <input id="businessDate" type="date">
+        </div>
+        <div>
+          <button id="syncBtn" class="secondary" type="button">同步订单</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <span>物流编号查询</span>
+          <span class="badge">测试环境</span>
+        </div>
+        <div class="panel-body">
+          <div class="query-grid">
+            <div>
+              <label for="invoiceNo">发票号</label>
+              <input id="invoiceNo" name="invoiceNo" placeholder="请输入或由程序自动填入发票号" autocomplete="off">
+            </div>
+            <div>
+              <label for="trackingNo">物流编号</label>
+              <input id="trackingNo" name="trackingNo" readonly placeholder="查询后生成">
+            </div>
+            <button id="queryBtn" type="button">查询</button>
+            <button id="clearBtn" class="secondary" type="button">清空</button>
+          </div>
+          <div id="statusText" class="status-line"></div>
+          <div class="hint">
+            自动化手动选择器：发票号输入框 <code>#invoiceNo</code>，查询按钮 <code>#queryBtn</code>，物流编号位置 <code>#trackingNo</code>。
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <span>查询记录</span>
+          <span id="recordCount">0 条</span>
+        </div>
+        <div class="panel-body">
+          <table>
+            <thead>
+              <tr>
+                <th>发票号</th>
+                <th>物流编号</th>
+                <th>承运商</th>
+                <th>匹配状态</th>
+                <th>操作时间</th>
+                <th>操作员</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <section id="registerDialog" class="dialog-mask hidden">
+    <div class="dialog">
+      <div class="dialog-header">
+        <span>注册 ERP 账号</span>
+        <button id="closeRegisterBtn" class="text" type="button">关闭</button>
+      </div>
+      <div class="dialog-body">
+        <div class="form-row">
+          <label for="registerUsername">账号</label>
+          <input id="registerUsername" placeholder="至少 3 个字符">
+        </div>
+        <div class="form-row">
+          <label for="registerName">姓名</label>
+          <input id="registerName" placeholder="例如：测试用户">
+        </div>
+        <div class="form-row">
+          <label for="registerPassword">密码</label>
+          <input id="registerPassword" type="password" placeholder="至少 6 位">
+        </div>
+        <div class="form-row">
+          <label for="registerPassword2">确认密码</label>
+          <input id="registerPassword2" type="password" placeholder="再次输入密码">
+        </div>
+        <div id="registerMessage" class="message"></div>
+      </div>
+      <div class="dialog-footer">
+        <button id="cancelRegisterBtn" class="secondary" type="button">取消</button>
+        <button id="registerBtn" type="button">注册</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const STORAGE_USERS_KEY = "linfordErpUsers";
+    const STORAGE_SESSION_KEY = "linfordErpSession";
+    const STORAGE_HISTORY_KEY = "linfordErpHistory";
+
+    const loginPage = document.querySelector("#loginPage");
+    const erpApp = document.querySelector("#erpApp");
+    const loginUsername = document.querySelector("#loginUsername");
+    const loginPassword = document.querySelector("#loginPassword");
+    const loginButton = document.querySelector("#loginBtn");
+    const loginMessage = document.querySelector("#loginMessage");
+    const resetDemoButton = document.querySelector("#resetDemoBtn");
+    const openRegisterButton = document.querySelector("#openRegisterBtn");
+    const registerDialog = document.querySelector("#registerDialog");
+    const closeRegisterButton = document.querySelector("#closeRegisterBtn");
+    const cancelRegisterButton = document.querySelector("#cancelRegisterBtn");
+    const registerButton = document.querySelector("#registerBtn");
+    const registerUsername = document.querySelector("#registerUsername");
+    const registerName = document.querySelector("#registerName");
+    const registerPassword = document.querySelector("#registerPassword");
+    const registerPassword2 = document.querySelector("#registerPassword2");
+    const registerMessage = document.querySelector("#registerMessage");
+    const currentUserText = document.querySelector("#currentUserText");
+    const logoutButton = document.querySelector("#logoutBtn");
+    const invoiceInput = document.querySelector("#invoiceNo");
+    const trackingInput = document.querySelector("#trackingNo");
+    const queryButton = document.querySelector("#queryBtn");
+    const clearButton = document.querySelector("#clearBtn");
+    const statusText = document.querySelector("#statusText");
+    const historyBody = document.querySelector("#historyBody");
+    const recordCount = document.querySelector("#recordCount");
+    const businessDate = document.querySelector("#businessDate");
+
+    let currentUser = null;
+
+    function defaultUsers() {
+      return [
+        {
+          username: "test",
+          password: "123456",
+          name: "测试用户",
+          role: "销售履约专员",
+          department: "销售运营部"
+        }
+      ];
+    }
+
+    function loadUsers() {
+      const raw = localStorage.getItem(STORAGE_USERS_KEY);
+      if (!raw) {
+        const users = defaultUsers();
+        localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+        return users;
+      }
+      try {
+        return JSON.parse(raw);
+      } catch (error) {
+        const users = defaultUsers();
+        localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+        return users;
+      }
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+    }
+
+    function loadHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function saveHistory(history) {
+      localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(history.slice(0, 80)));
+    }
+
+    function setMessage(element, text, ok = false) {
+      element.textContent = text;
+      element.style.color = ok ? "#067647" : "#b42318";
+    }
+
+    function showLogin() {
+      currentUser = null;
+      erpApp.classList.add("hidden");
+      loginPage.classList.remove("hidden");
+      loginPassword.value = "";
+      loginUsername.focus();
+    }
+
+    function showErp(user) {
+      currentUser = user;
+      loginPage.classList.add("hidden");
+      erpApp.classList.remove("hidden");
+      currentUserText.textContent = `${user.name}（${user.role}）`;
+      businessDate.value = new Date().toISOString().slice(0, 10);
+      renderHistory();
+      invoiceInput.focus();
+    }
+
+    function login() {
+      const username = loginUsername.value.trim();
+      const password = loginPassword.value;
+      const user = loadUsers().find(item => item.username === username && item.password === password);
+      if (!user) {
+        setMessage(loginMessage, "账号或密码错误。");
+        return;
+      }
+      localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify({ username: user.username, loginAt: Date.now() }));
+      setMessage(loginMessage, "登录成功，正在进入系统...", true);
+      setTimeout(() => showErp(user), 180);
+    }
+
+    function logout() {
+      localStorage.removeItem(STORAGE_SESSION_KEY);
+      showLogin();
+    }
+
+    function openRegister() {
+      registerMessage.textContent = "";
+      registerUsername.value = "";
+      registerName.value = "";
+      registerPassword.value = "";
+      registerPassword2.value = "";
+      registerDialog.classList.remove("hidden");
+      registerUsername.focus();
+    }
+
+    function closeRegister() {
+      registerDialog.classList.add("hidden");
+    }
+
+    function register() {
+      const username = registerUsername.value.trim();
+      const name = registerName.value.trim() || username;
+      const password = registerPassword.value;
+      const password2 = registerPassword2.value;
+
+      if (username.length < 3) {
+        setMessage(registerMessage, "账号至少需要 3 个字符。");
+        return;
+      }
+      if (password.length < 6) {
+        setMessage(registerMessage, "密码至少需要 6 位。");
+        return;
+      }
+      if (password !== password2) {
+        setMessage(registerMessage, "两次输入的密码不一致。");
+        return;
+      }
+
+      const users = loadUsers();
+      if (users.some(user => user.username === username)) {
+        setMessage(registerMessage, "该账号已存在。");
+        return;
+      }
+
+      users.push({
+        username,
+        password,
+        name,
+        role: "物流查询员",
+        department: "测试部门"
+      });
+      saveUsers(users);
+      setMessage(registerMessage, "注册成功，可以登录。", true);
+      loginUsername.value = username;
+      setTimeout(closeRegister, 500);
+    }
+
+    function resetDemoAccount() {
+      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(defaultUsers()));
+      localStorage.removeItem(STORAGE_SESSION_KEY);
+      localStorage.removeItem(STORAGE_HISTORY_KEY);
+      loginUsername.value = "test";
+      loginPassword.value = "123456";
+      setMessage(loginMessage, "测试账号已重置。", true);
+    }
+
+    function hashText(text) {
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i += 1) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      return Math.abs(hash >>> 0);
+    }
+
+    function generateTrackingNo(invoiceNo) {
+      const hash = hashText(invoiceNo);
+      const carrier = ["SF", "YT", "JD", "ZT", "YD", "ST"][hash % 6];
+      const serial = String(hash).padStart(10, "0").slice(0, 10);
+      const check = String((hash % 89) + 10);
+      return `${carrier}${serial}${check}`;
+    }
+
+    function carrierName(trackingNo) {
+      const code = trackingNo.slice(0, 2);
+      return {
+        SF: "顺丰速运",
+        YT: "圆通速递",
+        JD: "京东物流",
+        ZT: "中通快递",
+        YD: "韵达快递",
+        ST: "申通快递"
+      }[code] || "模拟承运商";
+    }
+
+    async function queryTracking() {
+      const invoiceNo = invoiceInput.value.trim();
+      if (!invoiceNo) {
+        trackingInput.value = "";
+        statusText.textContent = "请输入发票号。";
+        return;
+      }
+
+      queryButton.disabled = true;
+      statusText.textContent = `正在从物流接口查询发票号 ${invoiceNo} ...`;
+      trackingInput.value = "";
+
+      const delay = 220 + (hashText(invoiceNo) % 680);
+      await new Promise(resolve => setTimeout(resolve, delay));
+
+      const trackingNo = generateTrackingNo(invoiceNo);
+      trackingInput.value = trackingNo;
+      statusText.textContent = `查询成功：${invoiceNo} 已匹配 ${trackingNo}`;
+      addHistory(invoiceNo, trackingNo);
+      queryButton.disabled = false;
+    }
+
+    function addHistory(invoiceNo, trackingNo) {
+      const history = loadHistory();
+      history.unshift({
+        invoiceNo,
+        trackingNo,
+        carrier: carrierName(trackingNo),
+        status: "已匹配",
+        time: new Date().toLocaleString(),
+        operator: currentUser ? currentUser.name : "未登录"
+      });
+      saveHistory(history);
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const history = loadHistory();
+      historyBody.innerHTML = "";
+      recordCount.textContent = `${history.length} 条`;
+      for (const item of history.slice(0, 30)) {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${escapeHtml(item.invoiceNo)}</td>
+          <td>${escapeHtml(item.trackingNo)}</td>
+          <td>${escapeHtml(item.carrier)}</td>
+          <td><span class="badge">${escapeHtml(item.status)}</span></td>
+          <td>${escapeHtml(item.time)}</td>
+          <td>${escapeHtml(item.operator)}</td>
+        `;
+        historyBody.appendChild(row);
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function restoreSession() {
+      const users = loadUsers();
+      const raw = localStorage.getItem(STORAGE_SESSION_KEY);
+      if (!raw) {
+        loginUsername.value = "test";
+        loginPassword.value = "123456";
+        showLogin();
+        return;
+      }
+      try {
+        const session = JSON.parse(raw);
+        const user = users.find(item => item.username === session.username);
+        if (user) {
+          showErp(user);
+          return;
+        }
+      } catch (error) {
+        localStorage.removeItem(STORAGE_SESSION_KEY);
+      }
+      showLogin();
+    }
+
+    loginButton.addEventListener("click", login);
+    loginPassword.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        login();
+      }
+    });
+    resetDemoButton.addEventListener("click", resetDemoAccount);
+    openRegisterButton.addEventListener("click", openRegister);
+    closeRegisterButton.addEventListener("click", closeRegister);
+    cancelRegisterButton.addEventListener("click", closeRegister);
+    registerButton.addEventListener("click", register);
+    registerPassword2.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        register();
+      }
+    });
+    logoutButton.addEventListener("click", logout);
+    queryButton.addEventListener("click", queryTracking);
+    clearButton.addEventListener("click", () => {
+      invoiceInput.value = "";
+      trackingInput.value = "";
+      statusText.textContent = "";
+      invoiceInput.focus();
+    });
+    invoiceInput.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        queryTracking();
+      }
+    });
+
+    restoreSession();
+  </script>
+</body>
+</html>

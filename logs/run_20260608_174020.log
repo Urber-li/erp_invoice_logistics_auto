@@ -1,0 +1,8 @@
+2026-06-08 17:40:20,592 [INFO] 日志文件: C:\Users\OSS360261\PycharmProjects\erp_invoice_logistics_auto\logs\run_20260608_174020.log
+2026-06-08 17:40:20,599 [ERROR] 程序异常退出。
+Traceback (most recent call last):
+  File "C:\Users\OSS360261\PycharmProjects\erp_invoice_logistics_auto\src\erp_invoice_logistics_auto\main.py", line 46, in main
+    settings = load_settings(Path(args.config))
+  File "C:\Users\OSS360261\PycharmProjects\erp_invoice_logistics_auto\src\erp_invoice_logistics_auto\settings.py", line 108, in load_settings
+    raise ValueError("请先在 config.yaml 里填写 erp.selectors.invoice_input")
+ValueError: 请先在 config.yaml 里填写 erp.selectors.invoice_input
