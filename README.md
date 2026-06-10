@@ -1,5 +1,7 @@
 # ERP 发票物流编号自动回写工具
 
+下载地址https://github.com/Urber-li/erp_invoice_logistics_auto/releases/download/exe/ERPInvoiceLogisticsAuto.zip
+
 这是一个用于批量处理发票物流编号的桌面自动化工具。程序可以读取 Excel 中的发票号，打开 ERP 网页，自动把发票号填入指定输入框，获取物流编号后再写回 Excel 对应位置。
 
 项目位置：
